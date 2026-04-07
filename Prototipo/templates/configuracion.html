@@ -1,0 +1,52 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="view-header d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="fw-bold h3"><i class="bi bi-gear text-danger"></i> Configuración</h1>
+        <p class="text-muted">Gestione usuarios, roles y preferencias del sistema</p>
+    </div>
+</div>
+
+<div class="tabs-container mb-4">
+    <button class="tab-btn active">Usuarios</button>
+    <button class="tab-btn">Perfil</button>
+    <button class="tab-btn">Preferencias</button>
+</div>
+
+<div class="white-card shadow-sm">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h5 class="fw-bold mb-0"><i class="bi bi-people me-2"></i> Gestión de Usuarios</h5>
+            <p class="text-muted small">Crear, editar y administrar cuentas de usuario del sistema</p>
+        </div>
+        <button class="btn-figma-primary"><i class="bi bi-person-plus me-2"></i>Nuevo Usuario</button>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table figma-table align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Nombre</th>
+                    <th>Correo Electrónico</th>
+                    <th>Rol</th>
+                    <th>Departamento</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for u in usuarios %}
+                <tr>
+                    <td><strong>{{ u.nombre }}</strong></td>
+                    <td class="text-muted small">{{ u.correo }}</td>
+                    <td><span class="badge bg-danger-subtle text-danger">{{ u.rol }}</span></td>
+                    <td class="text-muted small">{{ u.depto }}</td>
+                    <td><span class="badge bg-success-subtle text-success">Activo</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="mt-3 text-muted small">Total de usuarios: {{ usuarios|length }}</div>
+</div>
+{% endblock %}

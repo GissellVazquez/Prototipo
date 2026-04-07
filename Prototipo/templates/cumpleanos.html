@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2 class="fw-bold"><i class="bi bi-calendar-heart text-danger"></i> Cumpleaños del Personal</h2>
+<p class="text-muted">Consulta de cumpleaños por mes y generación de reportes</p>
+
+<div class="card-figma">
+    <h5>Seleccione un Mes</h5>
+    <div class="row g-3 mt-3">
+        {% for mes in ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'] %}
+        <div class="col-md-3">
+            <div class="card text-center p-3 border shadow-sm" style="cursor:pointer;" onclick="alert('Preparando archivo para imprimir en PDF de {{mes}}...')">
+                <i class="bi bi-calendar3 fs-2 text-muted"></i>
+                <h6 class="mt-2">{{mes}}</h6>
+                <small class="badge bg-light text-dark">Ver Reporte</small>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Intranet Corporativa</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        :root { --vino: #7a1f2b; --vino-oscuro: #45111e; }
+        body { background: #f4f7f6; display: flex; min-height: 100vh; }
+        .sidebar { width: 280px; background: var(--vino-oscuro); color: white; padding: 25px; }
+        .nav-link { color: rgba(255,255,255,0.7); padding: 12px; border-radius: 10px; margin-bottom: 5px; }
+        .nav-link:hover, .nav-link.active { background: var(--vino); color: white; }
+        .main { flex: 1; padding: 40px; }
+        .white-card { background: white; border-radius: 15px; padding: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .btn-vino { background: var(--vino); color: white; border: none; border-radius: 8px; padding: 10px 20px; }
+    </style>
+</head>
+<body>
+    <div class="sidebar d-flex flex-column">
+        <h3 class="fw-bold mb-5">INTRANET</h3>
+        <nav class="nav flex-column">
+            <a class="nav-link" href="/"><i class="bi bi-house me-2"></i> Bienvenida</a>
+            <a class="nav-link" href="/cumpleanos"><i class="bi bi-calendar-heart me-2"></i> Cumpleaños</a>
+            <a class="nav-link" href="/inventario"><i class="bi bi-box-seam me-2"></i> Consulta de Inventario</a>
+            <a class="nav-link" href="/solicitar_soporte"><i class="bi bi-headset me-2"></i> Levantar Soporte</a>
+            <a class="nav-link" href="/tickets"><i class="bi bi-ticket-detailed me-2"></i> Consulta Tickets</a>
+
+                        <hr class="text-white-50">
+            <p class="small fw-bold text-white-50 mb-2 px-3">REPORTES</p>
+            <nav class="nav flex-column px-2">
+                <a class="nav-link" href="/historial_insumos">
+                    <i class="bi bi-file-earmark-text me-2"></i> Reporte Insumos
+                </a>
+                <a class="nav-link" href="/historial_tickets">
+                    <i class="bi bi-clipboard-data me-2"></i> Reporte Soporte
+                </a>
+            </nav>
+
+
+            <a class="nav-link" href="/configuracion"><i class="bi bi-gear me-2"></i> Configuración</a>
+            <hr>
+            <a class="nav-link text-danger mt-auto" href="/logout"><i class="bi bi-door-open me-2"></i> Salir</a>
+        </nav>
+    </div>
+
+    <div class="main">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category }} alert-dismissible fade show flash-msg shadow" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // SCRIPT: Los mensajes desaparecen solos en 5 segundos
+        setTimeout(function() {
+            let alerts = document.querySelectorAll('.flash-msg');
+            alerts.forEach(function(alert) {
+                let bsAlert = new bootstrap.Alert(alert);
+                bsAlert.close();
+            });
+        }, 5000);
+    </script>
+</body>
+</html>

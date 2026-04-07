@@ -1,0 +1,39 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2 class="fw-bold"><i class="bi bi-clipboard-plus text-danger"></i> Soporte de Solicitud de Ticket</h2>
+<div class="card-figma mx-auto" style="max-width: 800px;">
+    <form action="/crear_ticket" method="POST">
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Nombre del Usuario *</label>
+                <input type="text" name="nombre" class="form-control" placeholder="Ej: Juan Pérez" required>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Departamento *</label>
+                <input type="text" name="departamento" class="form-control" value="Secretaría General del Estado">
+            </div>
+           <div class="col-md-12 mb-3">
+                <label class="form-label fw-bold">Municipio *</label>
+                <select name="municipio" class="form-select" required>
+                    <option value="" disabled selected>Seleccione un municipio</option>
+                    
+                    <option value="Mexicali">Mexicali</option>
+                    <option value="Tijuana">Tijuana</option>
+                    <option value="Ensenada">Ensenada</option>
+                    <option value="Playas de Rosarito">Playas de Rosarito</option>
+                    <option value="San Quintín">San Quintín</option>
+                    <option value="Tecate">Tecate</option>
+                    <option value="San Felipe">San Felipe</option> </select>
+            </div>
+            <div class="col-md-12 mb-3">
+                <label class="form-label">Descripción del Problema *</label>
+                <textarea name="descripcion" class="form-control" rows="4" placeholder="Describa el problema..."></textarea>
+            </div>
+        </div>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn-vino w-100">Enviar Ticket</button>
+            <button type="reset" class="btn btn-light border w-100">Cancelar</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

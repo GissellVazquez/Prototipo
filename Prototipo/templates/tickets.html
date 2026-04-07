@@ -1,0 +1,54 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold">Consulta de Tickets de Soporte</h2>
+    <a href="/solicitar_soporte" class="btn-vino">+ Crear Nuevo Ticket</a>
+</div>
+
+<div class="white-card">
+    <table class="table align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Folio</th>
+                <th>Usuario / Depto</th>
+                <th>Descripción Detallada</th>
+                <th>Estatus</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for t in tickets %}
+            <tr>
+                <td><strong>#{{ t.folio }}</strong></td>
+                <td>
+                    {{ t.nombre }}<br>
+                    <small class="text-muted">{{ t.departamento }} ({{ t.municipio }})</small>
+                </td>
+                <td>
+                    <div style="max-width: 300px; font-size: 0.9em;" class="text-wrap">
+                        {{ t.descripcion }}
+                    </div>
+                </td>
+                <td>
+                    <span class="badge {% if t.estado == 'Nuevo' %}bg-primary{% elif t.estado == 'En Proceso' %}bg-warning{% else %}bg-success{% endif %}">
+                        {{ t.estado }}
+                    </span>
+                </td>
+                <td>
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-outline-dark dropdown-toggle" data-bs-toggle="dropdown">Actualizar</button>
+                        <ul class="dropdown-menu shadow">
+                            <li><a class="dropdown-item" href="/actualizar_ticket/{{t.folio}}/En Proceso">En Proceso</a></li>
+                            <li><a class="dropdown-item" href="/actualizar_ticket/{{t.folio}}/Finalizado">Finalizado</a></li>
+                        </ul>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+            {% if not tickets %}
+            <tr><td colspan="5" class="text-center py-4 text-muted">No hay tickets registrados actualmente.</td></tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

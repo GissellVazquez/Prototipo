@@ -1,0 +1,53 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold">Reporte Visual de Soporte</h2>
+        <p class="text-muted">Seguimiento de folios y tiempos de respuesta de TI.</p>
+    </div>
+    <a href="/tickets" class="btn btn-outline-secondary">Volver a Tickets</a>
+</div>
+
+<div class="white-card">
+    <table class="table align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Folio</th>
+                <th>Fecha de Registro</th>
+                <th>Solicitante</th>
+                <th>Descripción del Problema</th>
+                <th>Estatus Actual</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for t in tickets %}
+            <tr>
+                <td><span class="fw-bold text-vino">#{{ t.folio }}</span></td>
+                <td><small class="text-muted">{{ t.fecha }}</small></td>
+                <td>
+                    <strong>{{ t.nombre }}</strong><br>
+                    <small>{{ t.departamento }} ({{ t.municipio }})</small>
+                </td>
+                <td>
+                    <div style="max-width: 350px;" class="text-wrap small text-secondary">
+                        {{ t.descripcion }}
+                    </div>
+                </td>
+                <td>
+                    {% if t.estado == 'Nuevo' %}
+                        <span class="badge bg-primary">Nuevo</span>
+                    {% elif t.estado == 'En Proceso' %}
+                        <span class="badge bg-warning text-dark">En Proceso</span>
+                    {% else %}
+                        <span class="badge bg-success">Finalizado</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+            {% if not tickets %}
+            <tr><td colspan="5" class="text-center py-4 text-muted">No se han generado tickets de soporte.</td></tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

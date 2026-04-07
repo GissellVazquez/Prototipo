@@ -1,0 +1,48 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold">Reporte Visual de Insumos</h2>
+        <p class="text-muted">Historial completo de solicitudes y movimientos de almacén.</p>
+    </div>
+    <a href="/inventario" class="btn btn-outline-secondary">Volver a Gestión</a>
+</div>
+
+<div class="white-card">
+    <table class="table table-hover align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Fecha / Hora</th>
+                <th>Solicitante</th>
+                <th>Departamento</th>
+                <th>Insumo</th>
+                <th>Cant.</th>
+                <th>Estatus Final</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in solicitudes %}
+            <tr>
+                <td><span class="badge bg-light text-dark border">{{ s.fecha }}</span></td>
+                <td><strong>{{ s.usuario }}</strong></td>
+                <td>{{ s.depto }}</td>
+                <td>{{ s.insumo }}</td>
+                <td>{{ s.cantidad }}</td>
+                <td>
+                    {% if s.estado == 'Autorizado' %}
+                        <span class="badge bg-success"><i class="bi bi-check-lg"></i> Autorizado</span>
+                    {% elif s.estado == 'Rechazado' %}
+                        <span class="badge bg-danger">Rechazado</span>
+                    {% else %}
+                        <span class="badge bg-warning text-dark">Pendiente</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+            {% if not solicitudes %}
+            <tr><td colspan="6" class="text-center py-4 text-muted">No hay registros de movimientos aún.</td></tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

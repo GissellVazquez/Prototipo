@@ -1,0 +1,197 @@
+:root {
+    --vino-oscuro: #45111e;
+    --vino-medio: #7a1f2b;
+    --vino-claro: #a52a3a;
+    --bg-gris: #f8f9fa;
+    --texto-suave: #6c757d;
+}
+
+body {
+    background-color: var(--bg-gris);
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+}
+
+.app-container {
+    display: flex;
+    height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 280px;
+    background-color: var(--vino-oscuro);
+    color: white;
+    padding: 25px 15px;
+}
+
+.avatar-main {
+    width: 45px; height: 45px;
+    background: var(--vino-medio);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: bold;
+}
+
+.brand-section {
+    display: flex; gap: 12px; align-items: center;
+    margin-bottom: 30px;
+}
+
+.sidebar-search {
+    background: rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 8px 12px;
+    display: flex; align-items: center;
+    margin-bottom: 25px;
+}
+
+.sidebar-search input {
+    background: transparent; border: none; color: white; margin-left: 10px; outline: none;
+}
+
+.sidebar-nav a {
+    display: flex; align-items: center; gap: 12px;
+    color: rgba(255,255,255,0.7);
+    padding: 12px 15px;
+    text-decoration: none;
+    border-radius: 10px;
+    margin-bottom: 5px;
+}
+
+.sidebar-nav a.active, .sidebar-nav a:hover {
+    background: var(--vino-medio);
+    color: white;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    display: flex; flex-direction: column;
+    overflow-y: auto;
+}
+
+.top-header {
+    background: white;
+    padding: 15px 30px;
+    display: flex; justify-content: space-between;
+    border-bottom: 1px solid #eee;
+}
+
+.user-pill {
+    background: var(--bg-gris);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: 500;
+}
+
+.content-wrapper { padding: 40px; }
+
+/* Figma Elements */
+.white-card {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+}
+
+.btn-figma-primary {
+    background: var(--vino-medio);
+    color: white; border: none;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.tabs-container {
+    display: flex; background: #e9ecef;
+    width: fit-content; padding: 5px;
+    border-radius: 12px; margin-bottom: 25px;
+}
+
+.tab {
+    padding: 8px 25px; border-radius: 10px; cursor: pointer;
+}
+
+.tab.active { background: white; font-weight: bold; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+
+.empty-state {
+    text-align: center; padding: 60px 0;
+}
+
+.empty-state i {
+    font-size: 60px; color: #dee2e6; margin-bottom: 20px; display: block;
+}
+
+.figma-table thead th {
+    background: #fdfdfd; color: var(--texto-suave);
+    font-weight: 500; text-transform: uppercase; font-size: 12px;
+}
+/* Botones transparentes con borde para la tabla */
+.btn-outline-success, .btn-outline-danger {
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-size: 0.85rem;
+}
+
+/* Ajuste del input de búsqueda */
+.input-group-text {
+    border-radius: 10px 0 0 10px !important;
+}
+.input-group .form-control {
+    border-radius: 0 10px 10px 0 !important;
+    background-color: white !important;
+}
+
+/* Sombra suave para la tabla */
+.figma-table {
+    border-collapse: separate;
+    border-spacing: 0 8px;
+}
+
+.figma-table tbody tr {
+    transition: transform 0.2s;
+}
+
+.figma-table tbody tr:hover {
+    background-color: #fcfcfc;
+}
+/* Botones de pestaña estilo capsula */
+.tabs-container {
+    background: #eaebed;
+    display: inline-flex;
+    padding: 4px;
+    border-radius: 12px;
+}
+
+.tab-btn {
+    border: none;
+    background: transparent;
+    padding: 8px 30px;
+    border-radius: 10px;
+    font-weight: 500;
+    transition: 0.3s;
+    color: #555;
+}
+
+.tab-btn.active {
+    background: white;
+    color: black;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* El icono circular de "AD" en la tabla de configuración */
+.bg-danger-subtle { background-color: #fce4ec !important; }
+.bg-success-subtle { background-color: #e8f5e9 !important; }
+
+/* Empty state icon circular background opcional */
+.empty-icon-wrapper {
+    background: #f8f9fa;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}

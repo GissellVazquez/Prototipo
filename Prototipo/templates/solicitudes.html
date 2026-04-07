@@ -1,0 +1,95 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold"><i class="bi bi-cart-check text-danger"></i> Solicitudes de Pedidos</h2>
+        <p class="text-muted">Gestión y autorización de requerimientos de insumos</p>
+    </div>
+    <form method="GET" class="d-flex gap-2">
+        <div class="input-group">
+            <span class="input-group-text bg-white border-end-0"><i class="bi bi-search"></i></span>
+            <input type="text" name="buscar" class="form-control border-start-0" placeholder="Buscar solicitud...">
+        </div>
+    </form>
+</div>
+
+<div class="white-card mb-4">
+    <h5 class="mb-3 fw-bold">Levantar Nueva Solicitud</h5>
+    <form method="POST" action="/crear_solicitud">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-5">
+                <label class="form-label text-muted small">Nombre del Insumo</label>
+                <input name="insumo" class="form-control bg-light border-0" placeholder="Ej: Tóner, Teclado..." required>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label text-muted small">Cantidad</label>
+                <input name="cantidad" type="number" class="form-control bg-light border-0" placeholder="0" required>
+            </div>
+            <div class="col-md-4">
+                <button class="btn-figma-primary w-100 py-2">
+                    <i class="bi bi-plus-lg me-2"></i>Crear Solicitud
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="white-card">
+    <h5 class="mb-4 fw-bold">Listado de Requerimientos</h5>
+    <div class="table-responsive">
+        <table class="table figma-table align-middle">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Insumo</th>
+                    <th>Cantidad</th>
+                    <th>Estatus</th>
+                    <th class="text-end">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in solicitudes %}
+                <tr>
+                    <td><span class="text-muted">#{{ s.id }}</span></td>
+                    <td><strong>{{ s.insumo }}</strong></td>
+                    <td>{{ s.cantidad }} unidades</td>
+                    <td>
+                        {% if s.estatus == 'Pendiente' %}
+                        <span class="badge rounded-pill bg-warning text-dark px-3">Pendiente</span>
+                        {% elif s.estatus == 'Aprobado' %}
+                        <span class="badge rounded-pill bg-success px-3">Aprobado</span>
+                        {% else %}
+                        <span class="badge rounded-pill bg-danger px-3">Rechazado</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-end">
+                        {% if s.estatus == 'Pendiente' %}
+                        <div class="btn-group shadow-sm">
+                            <a href="/aprobar_solicitud/{{s.id}}" class="btn btn-sm btn-outline-success">
+                                <i class="bi bi-check-circle me-1"></i> Aprobar
+                            </a>
+                            <a href="/rechazar_solicitud/{{s.id}}" class="btn btn-sm btn-outline-danger">
+                                <i class="bi bi-x-circle me-1"></i> Rechazar
+                            </a>
+                        </div>
+                        {% else %}
+                        <span class="text-muted small italic">Procesado</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+                
+                {% if not solicitudes %}
+                <tr>
+                    <td colspan="5" class="text-center py-5 text-muted">
+                        <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                        No hay solicitudes pendientes en este momento.
+                    </td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
